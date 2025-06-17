@@ -12,6 +12,12 @@ This guide helps you replicate your OCI setup using AWS native components: AWS O
 
 ## 2_3: Create Hub VPC (Public)
 
+- Search VPC. 
+
+![image](https://github.com/user-attachments/assets/57ac7b68-5573-4361-8fb8-4dd857d7e1b4)
+
+![image](https://github.com/user-attachments/assets/ac5f52bf-3063-493e-8a8c-41b4ea323e7e)
+
 - **VPC** with public subnets in each AZ  
 - Attach **Internet Gateway (IGW)**  
 - Launch a **public VM** (bastion/web server) in Hub subnet  

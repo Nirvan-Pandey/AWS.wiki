@@ -42,7 +42,17 @@ Note: This is not going to affect current goal of this lab.
 
 ![image](https://github.com/user-attachments/assets/2394a27d-539d-48bf-92a3-bfb13c6435da)
 
-4. Create Route Table:
+4. Create a Private Subnet with CIDR 10.0.0.128/25 (for NAT gateway traffic pass)
+
+![image](https://github.com/user-attachments/assets/8fd6403d-3e79-4f56-9704-c8e8d2e5e8d7)
+
+Click “Actions → Edit subnet settings”
+Ensure “Auto-assign public IPv4 address” is Disabled (this makes it private) and save changes.
+
+![image](https://github.com/user-attachments/assets/4a337467-b249-4272-9c01-594fe5e9dde6)
+![image](https://github.com/user-attachments/assets/4f5500db-03ad-4216-a462-de342862dd59)
+
+5. Create Route Table:
    * Name: Hub-Public-RT
    * VPC: Hub_VPC
 ![image](https://github.com/user-attachments/assets/d7911269-2b8b-4b8d-a364-512e8ceaa931)
@@ -53,6 +63,18 @@ Fill in:
   * Click Create route table
 
 ![image](https://github.com/user-attachments/assets/99331a7d-2d91-4599-9388-78d228e60d92)
+
+Similarly route table for Hub-Private-Subnet
+   * Name: Hub-Private-RT
+   * VPC: Hub_VPC
+
+![image](https://github.com/user-attachments/assets/9157206c-7c80-48a0-9fe6-feb1c62a322d)
+![image](https://github.com/user-attachments/assets/c038a31a-7ada-4602-817e-88e181a9bed3)
+
+**✅ Done! Now your Hub VPC has:**
+ 
+  * A public subnet (for NAT Gateway).
+  * A private subnet (to route Spoke traffic through NAT).
 
 5. Create and Attach Internet Gateway:
   
@@ -76,12 +98,11 @@ Choose Hub_VPC
 
 ![image](https://github.com/user-attachments/assets/8ec181ba-a83c-44d7-a654-1a5ce10d0422)
 
- 3. Add Route for Internet Access
-Go back to Route Tables
-
-Select Hub-Public-RT
-
-Go to “Routes” tab → Click “Edit routes”
+6. Add Route for Internet Access:
+ 
+ * Destination: 0.0.0.0/0
+ * Target: Internet Gateway (Hub-IGW)
+ * Save changes
 
 ![image](https://github.com/user-attachments/assets/ff462827-aa80-40f0-9355-c2aa585e0933)
 
@@ -101,116 +122,276 @@ Click Save changes
 
 ![image](https://github.com/user-attachments/assets/23160b0d-e652-46ce-8fc9-c001a98a95e8)
 
-4. Associate Route Table with Public Subnet
-In Route Tables, select Hub-Public-RT
+7. Associate Route Table with Public Subnet:
 
-Go to “Subnet associations” tab
-
-Click “Edit subnet associations”
+ * Go to Subnet Associations tab
+ * Edit and select Public Subnet (10.0.0.0/25)
+ * Save
 
 ![image](https://github.com/user-attachments/assets/8fc68c14-b95a-452f-8886-02b8c579da77)
 
-Select your Public Subnet (10.0.0.0/25)
-
 ![image](https://github.com/user-attachments/assets/4bd48513-b87a-4e7f-b29f-24781d66673f)
-
-Click Save
 
 ![image](https://github.com/user-attachments/assets/1bce6675-5e2e-405d-8b2f-dbe029aca5d0)
 
 
-📸 *Insert screenshot of VPC + IGW + TGW attachment*
-
----
-
 ## 2_4: Create Spoke VPC (Private)
 
-- **VPC** with three subnet groups per AZ:
-  - **Web Subnet** (private): for internal ALB & HTTP traffic  
-  - **App Subnet** (private): hosts private EC2 app instances  
-  - **DB Subnet** (isolated): for RDS or private DB EC2
+In this section, we'll create the Spoke VPC which contains private subnets for Web, App, and DB tiers. This VPC will not have an Internet Gateway and will instead use the Transit Gateway to communicate with the Hub VPC for internet-bound or cross-VPC traffic.
 
-- No Internet Gateway here; traffic goes via **Transit Gateway** to Hub  
-- Setup **Route Tables** to forward `0.0.0.0/0` to Transit Gateway
+### 🛠️ Step-by-Step Instructions
 
-📸 *Insert screenshot of Spoke VPC subnets and route tables*
+🔹 2_4_1: Create the Spoke VPC
 
----
+* Go to AWS Console → VPC → Your VPCs
+* Click Create VPC
+* Select VPC only
+* Enter the following
+ * Name tag: Spoke_VPC
+ * IPv4 CIDR block: 10.1.0.0/24 (or appropriate range)
+ * Leave rest as default
 
-## 2_5: NAT Gateway & Central Egress
+![image](https://github.com/user-attachments/assets/e5b0f528-b57b-4aac-9558-3e6350a15c70)
+![image](https://github.com/user-attachments/assets/971e8aaf-4109-44e2-9cd9-a3b0e7d0f302)
+![image](https://github.com/user-attachments/assets/e1ded745-d7ee-45db-ab23-932f5b547c68)
+![image](https://github.com/user-attachments/assets/aa04588f-7762-4ea7-93b6-e0f8f3a073b0)
 
-- In Hub VPC, create **NAT Gateways** (one per AZ)  
-- Set spoke route tables to send internet-bound traffic to this NAT via Transit Gateway :contentReference[oaicite:3]{index=3}  
-- Ensures spokes remain private while enabling outbound HTTP/S
+🔹 2_4_2: Create Subnets
 
-📸 *Insert screenshot of NAT gateways & route associations*
+You’ll create 3 private subnets within Spoke_VPC:
 
----
+![image](https://github.com/user-attachments/assets/38068eb4-30e9-43d8-bf60-0ec11cb16e11)
 
-## 2_6: Transit Gateway (DRG Equivalent)
+Steps:
+Go to Subnets → Click Create subnet
 
-- **Create a Transit Gateway** in AWS Console  
-- Attach **Hub VPC** and **Spoke VPC**  
-- Create TGW route tables:
-  - Hub Table: spokes and internet via IGW/NAT  
-  - Spoke Table: default `0.0.0.0/0` → Hub via TGW  
-  :contentReference[oaicite:4]{index=4}
+Select Spoke_VPC
 
-📸 *Insert screenshot of TGW and VPC attachments*
+Add 3 entries with appropriate Name tags and CIDR blocks
 
----
+**Web_Subnet**
 
-## 2_7: Deploy Application on Spoke VPC
+![image](https://github.com/user-attachments/assets/f7d3626f-3bc3-4c7e-8f41-093191db2a95)
+![image](https://github.com/user-attachments/assets/57d01d0a-79df-4a7f-90dc-2e9412ea3d83)
+![image](https://github.com/user-attachments/assets/2e0ea960-bcb4-47e2-822d-5fc0b941a3e3)
 
-- Launch EC2 instance in **App Subnet**  
-- Run HTTP application (Nginx/Apache) listening on port 80  
-- Create **Internal Application Load Balancer (ALB)** in Web Subnet, targeting App instances
+**App_Subnet**
 
-📸 *Insert screenshot of EC2 + ALB setup*
+![image](https://github.com/user-attachments/assets/d161b40f-360f-4ea7-83b9-d58ac1dd9149)
+![image](https://github.com/user-attachments/assets/e5a0d900-c1c2-45ef-a542-00d6950bbf59)
+![image](https://github.com/user-attachments/assets/6266c3e8-080d-4c58-ad7d-f19239a299d9)
 
----
+**DB_Subnet**
 
-## 2_8: Testing Connectivity
+![image](https://github.com/user-attachments/assets/e2ab4b3f-2ade-45de-b7b6-d1db670f3b61)
+![image](https://github.com/user-attachments/assets/8297a520-79c8-4930-a993-b3dc1bccdfec)
+![image](https://github.com/user-attachments/assets/f55b9069-9aba-477e-a6a6-732c7d2bf222)
 
-- From Hub public VM, run:
-  ```bash
-  curl http://<ALB-DNS-Name>
--> Expect HTTP response from private app
+![image](https://github.com/user-attachments/assets/35c8a6a5-85f2-4e76-bf05-d777b1b0c3d7)
 
-Validate NAT functionality from Spoke instance via:
+🔹 2_4_3: Create Route Tables
 
-bash
-Copy
-Edit
-curl http://example.com
--> Should reach the internet through Hub NAT
+You need a custom route table for Spoke VPC traffic:
 
-📸 Insert screenshots of test commands/responses
+ * Go to Route Tables → Click Create route table
+ * Name it Spoke-RT
+ * Select Spoke_VPC
+ * Click Create
 
-2_9: Summary Diagram
-markdown
-Copy
-Edit
-[ Hub VPC ]
-  - Public Subnet (IGW, NAT GW)
-  - EC2 Bastion/Public VM
-  - TGW attached
+![image](https://github.com/user-attachments/assets/a137b66f-2087-41ff-852c-09a5f30b0eed)
+![image](https://github.com/user-attachments/assets/50d82b54-eabc-4860-ab26-782cbc780e1e)
 
-[ Spoke VPC ]
-  - Web (Internal ALB)
-  - App (Private EC2)
-  - DB (Private)
-  - No IGW
 
-Traffic flow:
-Spoke -> (via TGW) -> Hub -> NAT/IGW -> Internet
-Internet -> Hub Public VM -> internal ALB -> App EC2
-2_10: Best Practices
-Use multiple AZ NAT Gateways for HA 
-aws.amazon.com
+🔹 2_4_4: Associate Route Table to Subnets
 
-Use TGW route tables to isolate traffic flows
+ * Open the Spoke-RT Route Table
+ * Go to Subnet Associations tab → Click Edit subnet associations
+ * Select all three subnets:
+    * Web Subnet
+    * App Subnet
+    * DB Subnet
+ * Click Save
 
-Employ AWS Security Groups + NACLs to secure tier communication
+![image](https://github.com/user-attachments/assets/75b6b58f-de0f-490e-b60d-a3598e675028)
+![image](https://github.com/user-attachments/assets/6d4c5837-cb23-4a34-a58c-3a155cf59d73)
+![image](https://github.com/user-attachments/assets/6f576634-56b4-46e7-a9a2-10e06069faa8)
 
-Implement IAM tags or separate accounts to mimic OCI compartments
+**✅ At this point, your Spoke VPC is created with private subnets ready for internal traffic only.**
+
+
+# 2_5: Transit Gateway (DRG Equivalent)
+
+🧠 What is a Transit Gateway?
+
+An AWS Transit Gateway (TGW) is a centralized router that connects multiple VPCs and on-prem networks. It's AWS’s equivalent of OCI's DRG. Instead of peering each VPC directly, TGW simplifies and scales network communication through a hub-and-spoke topology.
+
+🧭 Goal
+
+Connect Hub VPC and Spoke VPC using Transit Gateway.
+Route traffic between VPCs securely.
+Prepare for centralized internet access via Hub’s NAT Gateway.
+
+🔹 2_5_1: Create Transit Gateway
+
+ * Go to VPC Dashboard → Transit Gateways
+ * Click Create Transit Gateway
+ * Fill details:
+   * Name tag: Central-TGW
+   * Amazon ASN: Leave default (64512) unless needed otherwise
+   * Auto accept shared attachments: Enable
+   * Default route table association: Enable
+   * Default propagation: Enable
+   * Click Create Transit Gateway
+
+![image](https://github.com/user-attachments/assets/45ca7cf2-fca9-4866-ad5f-720c8bdf9bc1)
+![image](https://github.com/user-attachments/assets/b0c46282-2ca5-4162-b636-e9b62527bd41)
+![image](https://github.com/user-attachments/assets/fe9b9497-397b-4a6a-a128-4dc63a1f537c)
+![image](https://github.com/user-attachments/assets/b36efd93-446a-4177-a8ac-d41c0962974e)
+![image](https://github.com/user-attachments/assets/c1dd7fd6-3dc8-4a04-961d-94a042810de9)
+
+🔹 2_5_2: Attach Hub VPC to TGW
+
+ In Transit Gateways, select Central-TGW
+ Go to Attachments → Click Create attachment
+ Choose:
+ Attachment type: VPC
+ VPC ID: Hub VPC
+ Subnets: Choose at least one public subnet (e.g., 10.0.0.0/25)
+ Name tag: TGW-Hub-Attachment
+ Click Create attachment
+
+![image](https://github.com/user-attachments/assets/77c79791-6938-45a5-a88b-ff50a61e8d66)
+![image](https://github.com/user-attachments/assets/f70b08ab-ef3c-4401-868e-2a7fe7043fe8)
+![image](https://github.com/user-attachments/assets/9c621099-5896-42ac-9c9f-7c6c03f147f1)
+![image](https://github.com/user-attachments/assets/415e62d0-8ab0-49d9-b07a-1019f679eabc)
+![image](https://github.com/user-attachments/assets/977b693f-5de5-4dd4-b585-5f48737d2db6)
+![image](https://github.com/user-attachments/assets/599e2f53-6a09-45b9-99e1-642c3d377918)
+
+🔹 2_5_3: Attach Spoke VPC to TGW
+
+ Repeat same steps for Spoke VPC:
+ Attachment type: VPC
+ VPC ID: Spoke VPC
+ Subnets: Choose private subnets (Web_Subnet)
+ Name tag: TGW-Spoke-Attachment
+
+![image](https://github.com/user-attachments/assets/13459580-54f4-46a4-97ad-18b19b5c2e79)
+![image](https://github.com/user-attachments/assets/efbdc494-a4ab-4f85-a84d-e7c5f6c5e732)
+![image](https://github.com/user-attachments/assets/1f295c7c-0e9c-41f9-bcfd-1ffc68736246)
+
+🔹 2_5_4: Update TGW Route Table
+
+ Go to Transit Gateway Route Tables
+ Select the default TGW route table
+ Go to Routes → Click Edit routes
+ Add:
+ Destination: CIDR of Spoke VPC (e.g., 10.1.0.0/24)
+ Target: TGW-Spoke-Attachment
+ Similarly, add Hub VPC’s CIDR (e.g., 10.0.0.0/24) if not present
+
+![image](https://github.com/user-attachments/assets/a18d4647-fcee-41c0-9d9f-e2a00499e5e1)
+![image](https://github.com/user-attachments/assets/7d57a02e-aed4-4fc4-ae84-d569e7b414ad)
+
+Propagation is working correctly — TGW knows about both VPCs through their attachments.
+
+**But there's no static route for 0.0.0.0/0, which is essential to enable Spoke VPC instances to access internet via the Hub VPC NAT Gateway.**
+
+✅ What You Need To Do Now
+
+ Step 1: Add Static Route to TGW Route Table
+ Click on “Create static route”.
+ Set Destination CIDR as: 0.0.0.0/0
+ Choose the Hub VPC attachment (whichever VPC has the NAT Gateway).
+ Save.
+
+![image](https://github.com/user-attachments/assets/09ac2e40-9036-436b-a686-1de879e32553)
+![image](https://github.com/user-attachments/assets/c3c5f0a1-94c6-4395-b77f-8dfbb30a7802)
+
+
+💡 This tells the TGW:
+**“When a spoke sends traffic to the internet, route it to the Hub VPC — it has the NAT.”**
+
+ Step 2: Update Route Tables in Spoke VPC Subnets
+ In Spoke VPC Route Table (used by app/web subnets):
+ Add a route:
+ Destination: 0.0.0.0/0
+ Target: Transit Gateway (TGW)
+
+![image](https://github.com/user-attachments/assets/2a95d48c-7454-4b24-84a9-220884b6d6c5)
+![image](https://github.com/user-attachments/assets/89d0f7c9-0a12-4524-90d8-5136ed2d987c)
+![image](https://github.com/user-attachments/assets/97e63e92-654d-4e0a-b728-7f35f3760694)
+![image](https://github.com/user-attachments/assets/ceed118e-9e56-4cec-885b-3edf3c729853)
+![image](https://github.com/user-attachments/assets/51f62df0-0e5f-44b6-a3be-60fafecd2afd)
+
+
+**This ensures instances in private subnets send internet-bound traffic to TGW ➝ TGW routes it to Hub ➝ Hub NAT Gateway handles egress.**
+
+# 2_6: Recap
+
+At this point, you’ve:
+
+✅ Set up Hub and Spoke VPCs
+✅ Created public and private subnets
+✅ Attached both to a Transit Gateway (TGW)
+✅ Configured routing so that internet-bound traffic from private subnets routes via TGW to the Hub VPC
+✅ Prepared for centralized NAT Gateway egress via the Hub
+
+# 2_7: Create and Configure NAT Gateway in Hub VPC
+
+To enable internet access for instances in the Spoke VPC's private subnets, a NAT Gateway must be created in the Hub VPC (public subnet) and the Hub's route table must forward 0.0.0.0/0 traffic to this NAT Gateway.
+
+🔧 Step-by-step
+
+## 2_6_1: Allocate Elastic IP (EIP)
+
+ * Go to EC2 → Elastic IPs (EC2 Dashboard-->Network & Security-->Elastic IPs)
+ * Click Allocate Elastic IP
+ * Allocate and note the EIP [13.216.132.226]
+
+![image](https://github.com/user-attachments/assets/df5421a6-7774-49c8-9bee-9d626ebcf919)
+![image](https://github.com/user-attachments/assets/99de967e-ad74-404e-8e57-1735124425e8)
+![image](https://github.com/user-attachments/assets/eaf9f94c-c996-4943-a804-4dd7d2d94e6b)
+
+## 2_6_2: Create NAT Gateway
+
+ * Go to VPC → NAT Gateways
+ * Click Create NAT Gateway
+ * Fill in:
+     * Subnet: Select Hub Public Subnet (10.0.0.0/25)
+     * Elastic IP: Choose the EIP allocated earlier
+     * Name tag: Hub-NAT-GW
+     * Click Create NAT Gateway
+
+![image](https://github.com/user-attachments/assets/51edcdb6-1486-4915-99f7-678f47b4c1e5)
+![image](https://github.com/user-attachments/assets/dedd82da-cd82-4760-8843-0be431332482)
+![image](https://github.com/user-attachments/assets/9b742a28-234b-45c2-a628-bb357bfb0290)
+![image](https://github.com/user-attachments/assets/a544b371-0f21-445a-b19d-4e66b6c256b5)
+![image](https://github.com/user-attachments/assets/cd9d091b-1970-458e-a9cd-0690e56b8817)
+![image](https://github.com/user-attachments/assets/122ab4a6-93b8-4a5b-b8e5-8610715f3388)
+
+🕐 Wait for the status to become available
+
+![image](https://github.com/user-attachments/assets/57ba0b53-c685-4bed-a1e6-0ac27c22467e)
+
+## 2_6_3: Update Hub Private Route Table
+
+  * Go to Route Tables
+  * Select the Hub-Private-RT
+  * Add a new route:
+     * Destination: 0.0.0.0/0
+     * Target: NAT Gateway (Hub-NAT-GW)
+     * Click Save Changes
+
+![image](https://github.com/user-attachments/assets/d8ecce3b-451e-4be1-bd6d-2d43d20ef598)
+![image](https://github.com/user-attachments/assets/23595bfb-d4c9-4b4a-b1af-55cd3322bcac)
+![image](https://github.com/user-attachments/assets/7f85bf19-55e2-45c7-8f51-52a0dc1d22ae)
+
+
+
+
+**✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
+
+
+
+
+

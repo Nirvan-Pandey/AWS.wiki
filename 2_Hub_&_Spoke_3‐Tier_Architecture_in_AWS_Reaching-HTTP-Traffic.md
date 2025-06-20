@@ -386,10 +386,80 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 ![image](https://github.com/user-attachments/assets/23595bfb-d4c9-4b4a-b1af-55cd3322bcac)
 ![image](https://github.com/user-attachments/assets/7f85bf19-55e2-45c7-8f51-52a0dc1d22ae)
 
-
-
-
 **✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
+
+# 2_7: Launching Instances
+
+## 2_7_1: Hub VPC (Public Subnet)
+
+    * Launch a small Linux instance (e.g., Amazon Linux 2 or Ubuntu).
+
+    * Attach a public IP.
+
+    * Ensure the subnet is associated with a route table that has a route to the internet (via IGW).
+
+    * Security Group (SG):
+
+       * Inbound: Allow SSH (TCP 22) from your IP.
+
+       * Outbound: Allow all traffic.
+
+![image](https://github.com/user-attachments/assets/4f89ba92-c650-48ee-b9c8-5237b944e2f2)
+
+![image](https://github.com/user-attachments/assets/f37d1fa2-d20a-407b-b329-fe2cc96db43c)
+
+![image](https://github.com/user-attachments/assets/c1efc254-a579-4a29-80a2-521c52c01bba)
+
+![image](https://github.com/user-attachments/assets/d2a2bb9c-0853-4f9e-a382-7c5154053574)
+
+![image](https://github.com/user-attachments/assets/c208644f-8601-4486-8750-4d07bd5283d5)
+
+![image](https://github.com/user-attachments/assets/a13a81bf-d50d-4340-a2e9-87b744efb135)
+
+![image](https://github.com/user-attachments/assets/545f569f-99c7-4b53-a312-fb6510bfe150)
+
+![image](https://github.com/user-attachments/assets/0de43ac5-a4aa-4241-a4c3-5e6af7935b38)
+
+![image](https://github.com/user-attachments/assets/882c6e92-4c0d-43e4-a954-1a332643be15)
+
+![image](https://github.com/user-attachments/assets/5b4e0030-7cef-4e3c-ac47-62206bb0c327)
+
+
+
+## 2_7_2: Spoke VPC (Private Subnet):
+
+     * Launch another EC2 instance.
+
+     * No public IP.
+
+     * Subnet should not have direct internet access.
+
+     * Security Group:
+
+         * Inbound:
+
+         * Allow SSH (22) from the hub VPC's security group or its CIDR block.
+
+         * Allow HTTP/HTTPS if needed.
+
+        * Outbound:
+
+        * Allow all traffic (default).
+
+![image](https://github.com/user-attachments/assets/8cd68eba-c46a-43d6-ac1b-a6390d2afa6a)
+
+![image](https://github.com/user-attachments/assets/c1682bb7-8182-4766-8fb4-6d8a1bf465f7)
+
+![image](https://github.com/user-attachments/assets/2af1c08c-2228-4ca8-8779-fce840d83c73)
+
+![image](https://github.com/user-attachments/assets/5b52aee2-480d-4e6b-a93b-b04d222aa62b)
+
+
+
+
+
+
+
 
 
 

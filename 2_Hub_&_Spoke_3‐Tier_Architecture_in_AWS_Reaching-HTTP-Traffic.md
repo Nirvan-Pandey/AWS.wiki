@@ -258,12 +258,19 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
 🔹 2_5_2: Attach Hub VPC to TGW
 
  In Transit Gateways, select Central-TGW
+
  Go to Attachments → Click Create attachment
+
  Choose:
+
  Attachment type: VPC
+
  VPC ID: Hub VPC
+
  Subnets: Choose at least one public subnet (e.g., 10.0.0.0/25)
+
  Name tag: TGW-Hub-Attachment
+
  Click Create attachment
 
 ![image](https://github.com/user-attachments/assets/77c79791-6938-45a5-a88b-ff50a61e8d66)
@@ -281,9 +288,13 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
 🔹 2_5_3: Attach Spoke VPC to TGW
 
  Repeat same steps for Spoke VPC:
+
  Attachment type: VPC
+
  VPC ID: Spoke VPC
+
  Subnets: Choose private subnets (Web_Subnet)
+
  Name tag: TGW-Spoke-Attachment
 
 ![image](https://github.com/user-attachments/assets/13459580-54f4-46a4-97ad-18b19b5c2e79)
@@ -302,7 +313,9 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
 
  Add:
  Destination: CIDR of Spoke VPC (e.g., 10.1.0.0/24)
+
  Target: TGW-Spoke-Attachment
+
  Similarly, add Hub VPC’s CIDR (e.g., 10.0.0.0/24) if not present
 
 ![image](https://github.com/user-attachments/assets/a18d4647-fcee-41c0-9d9f-e2a00499e5e1)
@@ -316,14 +329,21 @@ Propagation is working correctly — TGW knows about both VPCs through their att
 ✅ What You Need To Do Now
 
  Step 1: Add Static Route to TGW Route Table
+
  Click on “Create static route”.
+
  Set Destination CIDR as: 0.0.0.0/0
+
  Choose the Hub VPC attachment (whichever VPC has the NAT Gateway).
+
  Save.
 
 ![image](https://github.com/user-attachments/assets/09ac2e40-9036-436b-a686-1de879e32553)
 
 ![image](https://github.com/user-attachments/assets/c3c5f0a1-94c6-4395-b77f-8dfbb30a7802)
+
+<img width="1868" height="757" alt="image" src="https://github.com/user-attachments/assets/526fb653-c82c-4999-8623-d98c0d99e3ee" />
+
 
 
 💡 This tells the TGW:

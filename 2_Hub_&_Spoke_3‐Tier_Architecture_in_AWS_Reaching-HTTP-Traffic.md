@@ -55,6 +55,7 @@ Ensure “Auto-assign public IPv4 address” is Disabled (this makes it private)
 5. Create Route Table:
    * Name: Hub-Public-RT
    * VPC: Hub_VPC
+
 ![image](https://github.com/user-attachments/assets/d7911269-2b8b-4b8d-a364-512e8ceaa931)
 
 Fill in:
@@ -69,6 +70,7 @@ Similarly route table for Hub-Private-Subnet
    * VPC: Hub_VPC
 
 ![image](https://github.com/user-attachments/assets/9157206c-7c80-48a0-9fe6-feb1c62a322d)
+
 ![image](https://github.com/user-attachments/assets/c038a31a-7ada-4602-817e-88e181a9bed3)
 
 **✅ Done! Now your Hub VPC has:**
@@ -244,9 +246,13 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
    * Click Create Transit Gateway
 
 ![image](https://github.com/user-attachments/assets/45ca7cf2-fca9-4866-ad5f-720c8bdf9bc1)
+
 ![image](https://github.com/user-attachments/assets/b0c46282-2ca5-4162-b636-e9b62527bd41)
+
 ![image](https://github.com/user-attachments/assets/fe9b9497-397b-4a6a-a128-4dc63a1f537c)
+
 ![image](https://github.com/user-attachments/assets/b36efd93-446a-4177-a8ac-d41c0962974e)
+
 ![image](https://github.com/user-attachments/assets/c1dd7fd6-3dc8-4a04-961d-94a042810de9)
 
 🔹 2_5_2: Attach Hub VPC to TGW
@@ -261,10 +267,15 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
  Click Create attachment
 
 ![image](https://github.com/user-attachments/assets/77c79791-6938-45a5-a88b-ff50a61e8d66)
+
 ![image](https://github.com/user-attachments/assets/f70b08ab-ef3c-4401-868e-2a7fe7043fe8)
+
 ![image](https://github.com/user-attachments/assets/9c621099-5896-42ac-9c9f-7c6c03f147f1)
+
 ![image](https://github.com/user-attachments/assets/415e62d0-8ab0-49d9-b07a-1019f679eabc)
+
 ![image](https://github.com/user-attachments/assets/977b693f-5de5-4dd4-b585-5f48737d2db6)
+
 ![image](https://github.com/user-attachments/assets/599e2f53-6a09-45b9-99e1-642c3d377918)
 
 🔹 2_5_3: Attach Spoke VPC to TGW
@@ -276,20 +287,26 @@ Prepare for centralized internet access via Hub’s NAT Gateway.
  Name tag: TGW-Spoke-Attachment
 
 ![image](https://github.com/user-attachments/assets/13459580-54f4-46a4-97ad-18b19b5c2e79)
+
 ![image](https://github.com/user-attachments/assets/efbdc494-a4ab-4f85-a84d-e7c5f6c5e732)
+
 ![image](https://github.com/user-attachments/assets/1f295c7c-0e9c-41f9-bcfd-1ffc68736246)
 
 🔹 2_5_4: Update TGW Route Table
 
  Go to Transit Gateway Route Tables
+
  Select the default TGW route table
+
  Go to Routes → Click Edit routes
+
  Add:
  Destination: CIDR of Spoke VPC (e.g., 10.1.0.0/24)
  Target: TGW-Spoke-Attachment
  Similarly, add Hub VPC’s CIDR (e.g., 10.0.0.0/24) if not present
 
 ![image](https://github.com/user-attachments/assets/a18d4647-fcee-41c0-9d9f-e2a00499e5e1)
+
 ![image](https://github.com/user-attachments/assets/7d57a02e-aed4-4fc4-ae84-d569e7b414ad)
 
 Propagation is working correctly — TGW knows about both VPCs through their attachments.
@@ -305,6 +322,7 @@ Propagation is working correctly — TGW knows about both VPCs through their att
  Save.
 
 ![image](https://github.com/user-attachments/assets/09ac2e40-9036-436b-a686-1de879e32553)
+
 ![image](https://github.com/user-attachments/assets/c3c5f0a1-94c6-4395-b77f-8dfbb30a7802)
 
 

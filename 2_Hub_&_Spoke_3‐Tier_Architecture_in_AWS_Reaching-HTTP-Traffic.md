@@ -180,13 +180,17 @@ Add 3 entries with appropriate Name tags and CIDR blocks
 **App_Subnet**
 
 ![image](https://github.com/user-attachments/assets/d161b40f-360f-4ea7-83b9-d58ac1dd9149)
+
 ![image](https://github.com/user-attachments/assets/e5a0d900-c1c2-45ef-a542-00d6950bbf59)
+
 ![image](https://github.com/user-attachments/assets/6266c3e8-080d-4c58-ad7d-f19239a299d9)
 
 **DB_Subnet**
 
 ![image](https://github.com/user-attachments/assets/e2ab4b3f-2ade-45de-b7b6-d1db670f3b61)
+
 ![image](https://github.com/user-attachments/assets/8297a520-79c8-4930-a993-b3dc1bccdfec)
+
 ![image](https://github.com/user-attachments/assets/f55b9069-9aba-477e-a6a6-732c7d2bf222)
 
 ![image](https://github.com/user-attachments/assets/35c8a6a5-85f2-4e76-bf05-d777b1b0c3d7)
@@ -344,21 +348,28 @@ Propagation is working correctly — TGW knows about both VPCs through their att
 
 <img width="1868" height="757" alt="image" src="https://github.com/user-attachments/assets/526fb653-c82c-4999-8623-d98c0d99e3ee" />
 
-
-
 💡 This tells the TGW:
+
 **“When a spoke sends traffic to the internet, route it to the Hub VPC — it has the NAT.”**
 
  Step 2: Update Route Tables in Spoke VPC Subnets
+
  In Spoke VPC Route Table (used by app/web subnets):
+
  Add a route:
+
  Destination: 0.0.0.0/0
+
  Target: Transit Gateway (TGW)
 
 ![image](https://github.com/user-attachments/assets/2a95d48c-7454-4b24-84a9-220884b6d6c5)
+
 ![image](https://github.com/user-attachments/assets/89d0f7c9-0a12-4524-90d8-5136ed2d987c)
+
 ![image](https://github.com/user-attachments/assets/97e63e92-654d-4e0a-b728-7f35f3760694)
+
 ![image](https://github.com/user-attachments/assets/ceed118e-9e56-4cec-885b-3edf3c729853)
+
 ![image](https://github.com/user-attachments/assets/51f62df0-0e5f-44b6-a3be-60fafecd2afd)
 
 
@@ -369,9 +380,13 @@ Propagation is working correctly — TGW knows about both VPCs through their att
 At this point, you’ve:
 
 ✅ Set up Hub and Spoke VPCs
+
 ✅ Created public and private subnets
+
 ✅ Attached both to a Transit Gateway (TGW)
+
 ✅ Configured routing so that internet-bound traffic from private subnets routes via TGW to the Hub VPC
+
 ✅ Prepared for centralized NAT Gateway egress via the Hub
 
 # 2_7: Create and Configure NAT Gateway in Hub VPC
@@ -380,7 +395,7 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 🔧 Step-by-step
 
-## 2_6_1: Allocate Elastic IP (EIP)
+## 2_7_1: Allocate Elastic IP (EIP)
 
  * Go to EC2 → Elastic IPs (EC2 Dashboard-->Network & Security-->Elastic IPs)
  * Click Allocate Elastic IP
@@ -390,7 +405,7 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 ![image](https://github.com/user-attachments/assets/99de967e-ad74-404e-8e57-1735124425e8)
 ![image](https://github.com/user-attachments/assets/eaf9f94c-c996-4943-a804-4dd7d2d94e6b)
 
-## 2_6_2: Create NAT Gateway
+## 2_7_2: Create NAT Gateway
 
  * Go to VPC → NAT Gateways
  * Click Create NAT Gateway
@@ -411,7 +426,7 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 ![image](https://github.com/user-attachments/assets/57ba0b53-c685-4bed-a1e6-0ac27c22467e)
 
-## 2_6_3: Update Hub Private Route Table
+## 2_7_3: Update Hub Private Route Table
 
   * Go to Route Tables
   * Select the Hub-Private-RT
@@ -426,9 +441,9 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 **✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
 
-# 2_7: Launching Instances
+# 2_8: Launching Instances
 
-## 2_7_1: Hub VPC (Public Subnet)
+## 2_8_1: Hub VPC (Public Subnet)
 
     * Launch a small Linux instance (e.g., Amazon Linux 2 or Ubuntu).
 
@@ -448,9 +463,9 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 ![image](https://github.com/user-attachments/assets/c1efc254-a579-4a29-80a2-521c52c01bba)
 
-![image](https://github.com/user-attachments/assets/d2a2bb9c-0853-4f9e-a382-7c5154053574)
+<img width="1593" height="785" alt="image" src="https://github.com/user-attachments/assets/188db2e0-f082-4ea0-b939-235746a49b07" />
 
-![image](https://github.com/user-attachments/assets/c208644f-8601-4486-8750-4d07bd5283d5)
+<img width="1808" height="831" alt="image" src="https://github.com/user-attachments/assets/fa955660-e136-44f9-a0bf-a055e983f8a5" />
 
 ![image](https://github.com/user-attachments/assets/a13a81bf-d50d-4340-a2e9-87b744efb135)
 
@@ -464,7 +479,7 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 
 
-## 2_7_2: Spoke VPC (Private Subnet):
+## 2_8_2: Spoke VPC (Private Subnet):
 
      * Launch another EC2 instance.
 
@@ -491,6 +506,52 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 ![image](https://github.com/user-attachments/assets/2af1c08c-2228-4ca8-8779-fce840d83c73)
 
 ![image](https://github.com/user-attachments/assets/5b52aee2-480d-4e6b-a93b-b04d222aa62b)
+
+## 2_8_3: Steps to SSH via Bastion Host
+
+* 1. Convert .pem to .ppk for PuTTY
+
+Use PuTTYgen to convert your AWS_Key.pem into AWS_Key.ppk.
+
+<img width="1017" height="711" alt="image" src="https://github.com/user-attachments/assets/eb6db862-a075-432e-8a7e-62d7288dc3db" />
+
+<img width="1260" height="737" alt="image" src="https://github.com/user-attachments/assets/6872fff1-f1d8-444d-906f-4f9317f5f6a4" />
+
+<img width="960" height="582" alt="image" src="https://github.com/user-attachments/assets/0a59996c-1632-49fa-b3f8-56df0365eb52" />
+
+<img width="790" height="641" alt="image" src="https://github.com/user-attachments/assets/4789cd67-9428-47a5-ab87-5ad09065928c" />
+
+<img width="810" height="587" alt="image" src="https://github.com/user-attachments/assets/1992d2c0-4729-483e-9997-c364407a0955" />
+
+<img width="798" height="572" alt="image" src="https://github.com/user-attachments/assets/e4f25558-7a34-4efb-9d0d-99e09a4754a4" />
+
+<img width="907" height="548" alt="image" src="https://github.com/user-attachments/assets/b6dd4715-1aed-42c1-bee2-6772db1fef74" />
+
+* 2. Configure PuTTY to Use the .ppk Key
+
+Host Name: ubuntu@98.81.210.17 (ubuntu@<Public IP of Bastion Server>) 
+
+Host name varies on your AMI (the image you have used) 
+
+<img width="496" height="595" alt="image" src="https://github.com/user-attachments/assets/0c00039e-9830-4d10-80f8-94a378fddc94" />
+
+Port: 22
+
+<img width="597" height="532" alt="image" src="https://github.com/user-attachments/assets/1599c025-2f17-464b-bfd9-2d5f670cf64e" />
+
+Connection > Data > Auto-login username: ubuntu
+
+<img width="587" height="533" alt="image" src="https://github.com/user-attachments/assets/a7c02568-ea7d-4b76-aadf-7db1bab58e9b" />
+
+Connection > SSH > Auth: Browse and select your new .ppk file.
+
+<img width="596" height="535" alt="image" src="https://github.com/user-attachments/assets/e4934cc7-6dc4-4d96-b2be-7e68ddc92e5a" />
+
+Login to Bastion_Server is successful via putty.
+
+<img width="1121" height="911" alt="image" src="https://github.com/user-attachments/assets/0ab9f7c5-80a5-4bd7-84bf-dc8791390f3e" />
+
+
 
 
 

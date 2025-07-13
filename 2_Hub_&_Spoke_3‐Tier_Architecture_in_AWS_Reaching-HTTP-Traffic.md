@@ -507,7 +507,46 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 ![image](https://github.com/user-attachments/assets/5b52aee2-480d-4e6b-a93b-b04d222aa62b)
 
-## 2_8_3: Steps to SSH via Bastion Host
+Allowing  SSH (22) from the hub VPC's security group or its CIDR block
+
+<img width="1907" height="603" alt="image" src="https://github.com/user-attachments/assets/f7ecf351-b045-46dc-9387-de1d78d4f3d2" />
+
+<img width="1855" height="756" alt="image" src="https://github.com/user-attachments/assets/5da755e9-0cd4-43a7-9fb0-160456d73a63" />
+
+## 2_8: Peering
+
+1. Set Up VPC Peering (if not already done)
+In AWS Console, go to VPC > Peering Connections.
+Create a peering connection between Hub_VPC and Spoke_VPC.
+Accept the peering request in the target VPC.
+
+<img width="1912" height="615" alt="image" src="https://github.com/user-attachments/assets/d7ab9c92-cf61-44db-a4fe-0bcfe9178d96" />
+
+<img width="1667" height="838" alt="image" src="https://github.com/user-attachments/assets/9bbd08d3-c793-47a4-8a0e-bff37479f549" />
+
+<img width="1832" height="724" alt="image" src="https://github.com/user-attachments/assets/eb2b10d5-db71-4cad-bd15-58a3913887c5" />
+
+<img width="1906" height="878" alt="image" src="https://github.com/user-attachments/assets/7d493330-d16b-478b-bea6-41dc8901a4d7" />
+
+<img width="1641" height="808" alt="image" src="https://github.com/user-attachments/assets/3afb8373-a22a-4211-939c-66d8656bfa6a" />
+
+2. Update Route Tables
+In both VPCs’ route tables, add a route to the other VPC’s CIDR block via the peering connection.
+In Hub_VPC route table, add:
+Destination: 10.1.0.0/16 (or the Spoke VPC’s CIDR) → Target: Peering connection
+
+<img width="1907" height="697" alt="image" src="https://github.com/user-attachments/assets/1f57e186-cdc2-40cb-9b04-61673c78d1b9" />
+
+<img width="1652" height="383" alt="image" src="https://github.com/user-attachments/assets/5afbd12e-c5ca-45b2-b589-8f9a94f97153" />
+
+In Spoke_VPC route table, add:
+Destination: 10.0.0.0/16 (or the Hub VPC’s CIDR) → Target: Peering connection
+
+<img width="1868" height="595" alt="image" src="https://github.com/user-attachments/assets/e3e7f306-8c89-40fd-8958-8fbc61d34a85" />
+<img width="1601" height="626" alt="image" src="https://github.com/user-attachments/assets/57016e4b-43c7-4f8d-896f-7771a6429ebc" />
+
+
+## 2_9: Steps to SSH via Bastion Host
 
 * 1. Convert .pem to .ppk for PuTTY
 
@@ -551,13 +590,116 @@ Login to Bastion_Server is successful via putty.
 
 <img width="1121" height="911" alt="image" src="https://github.com/user-attachments/assets/0ab9f7c5-80a5-4bd7-84bf-dc8791390f3e" />
 
+Now we will SSH into Application Server 
+
+We were unable to login due to key not found. We will follow other way around. 
+
+* Open PowerShell or CMD on your Windows PC (not inside the Bastion SSH session).
+
+Run this command from your Windows PC:
+```
+pscp -i "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key_new.ppk" ^
+     "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key.pem" ^
+     ubuntu@98.81.210.17:/home/ubuntu/AWS_Key.pem
+```
+<img width="1077" height="290" alt="image" src="https://github.com/user-attachments/assets/928f869e-ffd6-470e-8158-4aab24098b5d" />
+
+Our .pem file has been successfully uploaded to the Bastion server.
+
+Now, on your Bastion server, run these commands:
+
+1. Set the correct permissions:
+
+```
+chmod 600 /home/ubuntu/AWS_Key.pem
+
+```
+2. SSH to the Application server:
+
+```
+ssh -i /home/ubuntu/AWS_Key.pem ubuntu@10.1.0.97
+```
+
+<img width="955" height="864" alt="image" src="https://github.com/user-attachments/assets/79f6ece0-d022-48b1-8365-cd8c58d86a6f" />
+
+## 2_10: Installing HTTP Application: 
+
+1. Update package indices
+
+```
+sudo apt update
+
+```
+<img width="1843" height="61" alt="image" src="https://github.com/user-attachments/assets/717a095b-97d4-4fd0-adf6-7e0b1ab4e139" />
+
+<img width="1873" height="920" alt="image" src="https://github.com/user-attachments/assets/5d9ee818-bd78-48aa-8e5a-066114e5cd8a" />
 
 
+2. Install Apache2
 
+```
+sudo apt install -y apache2
 
+```
+This pulls in the web‑server plus its dependencies.
 
+<img width="1752" height="360" alt="image" src="https://github.com/user-attachments/assets/2b1a9e84-2df9-4c40-bffa-b2df20dc9f1f" />
 
+3. Start & enable Apache on boot
 
+```
+sudo systemctl start apache2
+```
+```
+sudo systemctl enable apache2
+```
+
+4. Verify it’s running
+bash
+Copy
+Edit
+sudo systemctl status apache2
+# or
+curl -I localhost
+You should see an HTTP 200 OK (or a default Apache response).
+
+5. Adjust your firewall (if in use)
+If you’re using ufw on the App server:
+
+bash
+Copy
+Edit
+sudo ufw allow 'Apache'
+sudo ufw status
+That opens port 80 (and 443, if you need HTTPS).
+
+6. Deploy your content
+– The default document root is /var/www/html/.
+– You can replace the default page:
+
+bash
+Copy
+Edit
+echo '<h1>Hello from your App server!</h1>' | sudo tee /var/www/html/index.html
+7. Test from the Bastion (optional)
+Back on your Bastion, you can sanity‑check with:
+
+bash
+Copy
+Edit
+curl -I 10.1.0.97
+# or if you set up your SSH tunnel:
+curl -I localhost:8080
+Swapping to Nginx
+If you’d rather use Nginx:
+
+bash
+Copy
+Edit
+sudo apt install -y nginx
+sudo systemctl start nginx
+sudo systemctl enable nginx
+# Deploy to /var/www/html or /usr/share/nginx/html
 
 
 

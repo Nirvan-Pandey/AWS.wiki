@@ -398,17 +398,23 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 ## 2_7_1: Allocate Elastic IP (EIP)
 
  * Go to EC2 → Elastic IPs (EC2 Dashboard-->Network & Security-->Elastic IPs)
+
  * Click Allocate Elastic IP
- * Allocate and note the EIP [13.216.132.226]
+
+ * Allocate and note the EIP [[54.237.156.139]
 
 ![image](https://github.com/user-attachments/assets/df5421a6-7774-49c8-9bee-9d626ebcf919)
+
 ![image](https://github.com/user-attachments/assets/99de967e-ad74-404e-8e57-1735124425e8)
-![image](https://github.com/user-attachments/assets/eaf9f94c-c996-4943-a804-4dd7d2d94e6b)
+
+<img width="1866" height="863" alt="image" src="https://github.com/user-attachments/assets/db339284-f8b3-4d83-9ad5-5826f5689f07" />
 
 ## 2_7_2: Create NAT Gateway
 
  * Go to VPC → NAT Gateways
+
  * Click Create NAT Gateway
+
  * Fill in:
      * Subnet: Select Hub Public Subnet (10.0.0.0/25)
      * Elastic IP: Choose the EIP allocated earlier
@@ -416,15 +422,19 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
      * Click Create NAT Gateway
 
 ![image](https://github.com/user-attachments/assets/51edcdb6-1486-4915-99f7-678f47b4c1e5)
+
 ![image](https://github.com/user-attachments/assets/dedd82da-cd82-4760-8843-0be431332482)
-![image](https://github.com/user-attachments/assets/9b742a28-234b-45c2-a628-bb357bfb0290)
-![image](https://github.com/user-attachments/assets/a544b371-0f21-445a-b19d-4e66b6c256b5)
-![image](https://github.com/user-attachments/assets/cd9d091b-1970-458e-a9cd-0690e56b8817)
-![image](https://github.com/user-attachments/assets/122ab4a6-93b8-4a5b-b8e5-8610715f3388)
+
+<img width="1852" height="791" alt="image" src="https://github.com/user-attachments/assets/297056e3-3f41-44be-9ee3-6eee0105b2b5" />
+
+<img width="1876" height="805" alt="image" src="https://github.com/user-attachments/assets/93912375-2d90-4e2f-8042-3460f5c432e3" />
+
+<img width="1902" height="778" alt="image" src="https://github.com/user-attachments/assets/9e37783c-85e0-42b9-adbd-30c05493b1aa" />
+
 
 🕐 Wait for the status to become available
 
-![image](https://github.com/user-attachments/assets/57ba0b53-c685-4bed-a1e6-0ac27c22467e)
+<img width="1887" height="650" alt="image" src="https://github.com/user-attachments/assets/b7044e6b-3011-4f7a-97a4-0c773a261b96" />
 
 ## 2_7_3: Update Hub Private Route Table
 
@@ -436,8 +446,13 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
      * Click Save Changes
 
 ![image](https://github.com/user-attachments/assets/d8ecce3b-451e-4be1-bd6d-2d43d20ef598)
-![image](https://github.com/user-attachments/assets/23595bfb-d4c9-4b4a-b1af-55cd3322bcac)
-![image](https://github.com/user-attachments/assets/7f85bf19-55e2-45c7-8f51-52a0dc1d22ae)
+
+<img width="1866" height="673" alt="image" src="https://github.com/user-attachments/assets/4a07413b-40bc-4a35-8341-dcd791030cbb" />
+
+<img width="1912" height="603" alt="image" src="https://github.com/user-attachments/assets/9dcf2b28-b4e5-420b-b9fe-25876f9f8ac1" />
+
+<img width="1877" height="742" alt="image" src="https://github.com/user-attachments/assets/968e392e-dda0-412a-89f6-2c01ca3cff6d" />
+
 
 **✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
 
@@ -628,12 +643,114 @@ ssh -i /home/ubuntu/AWS_Key.pem ubuntu@10.1.0.97
 
 ```
 sudo apt update
-
 ```
-<img width="1843" height="61" alt="image" src="https://github.com/user-attachments/assets/717a095b-97d4-4fd0-adf6-7e0b1ab4e139" />
+<img width="1807" height="852" alt="image" src="https://github.com/user-attachments/assets/f185a90a-55fe-4cf8-b312-5a2589823f00" />
 
-<img width="1873" height="920" alt="image" src="https://github.com/user-attachments/assets/5d9ee818-bd78-48aa-8e5a-066114e5cd8a" />
+**This is failing despite NAT.**
 
+<img width="1917" height="748" alt="image" src="https://github.com/user-attachments/assets/1615f26c-ce9d-443b-b7f6-329b83812b31" />
+
+Lets do troubleshooting: 
+
+**🔥 NAT Gateway does NOT work across VPC peering or Transit Gateway by default.**
+
+**➤ A NAT Gateway only provides internet access to private subnets in the same VPC.**
+
+✅ Summary of Your Architecture
+Hub VPC
+
+Public subnet: NAT Gateway + IGW
+
+Private subnet: (maybe unused)
+
+Spoke VPC
+
+Private subnet: App Server (no NAT GW)
+
+Transit Gateway connects them
+
+Your current design:
+
+App Server in Spoke VPC
+
+NAT Gateway in Hub VPC
+
+❌ Why It Fails
+App Server → TGW → Hub VPC NAT GW → IGW
+This flow doesn’t work because NAT GW must be in same VPC.
+
+AWS does not support NAT over VPC peering or TGW unless you set up more advanced networking like:
+
+Transit Gateway + VPC routing tweaks
+
+Proxy server (like Squid)
+
+Custom route tables per subnet with ECMP/border firewalls
+
+## 2_11: ✅ Correct Setup for Spoke VPC NAT Gateway
+
+Since our Spoke VPC already has a public subnet — Web_Subnet — that subnet can host a NAT Gateway.
+
+🔧 Steps:
+
+* Deleting NAT Gateway in Hub VPC:
+
+<img width="1893" height="608" alt="image" src="https://github.com/user-attachments/assets/1a75def8-13c1-4d4b-9149-ed4866127b21" />
+
+<img width="1558" height="162" alt="image" src="https://github.com/user-attachments/assets/ed1c2067-a33b-4d0a-9f5b-8d0d505bb62b" />
+
+* Deleting the routes in Hub Private Route tables for NAT.
+
+It is already not working as we have deleted NAT Gateway. 
+
+<img width="1918" height="717" alt="image" src="https://github.com/user-attachments/assets/0900c5ee-6185-4fcf-a828-0d96334ec0a6" />
+
+Still to keep it clean, we will delete this route. 
+
+<img width="1912" height="532" alt="image" src="https://github.com/user-attachments/assets/705892b4-3eea-4162-8884-58862f54e92d" />
+
+<img width="1891" height="747" alt="image" src="https://github.com/user-attachments/assets/efc8122a-d28a-484d-95f1-5a08d16274df" />
+
+
+* Allocate an Elastic IP
+
+In EC2 dashboard → Network & Security → Elastic IPs → Allocate
+
+ We have already allocated Elastic IP for previous NAT GW in Public, so we can use that one again. 
+
+<img width="1877" height="452" alt="image" src="https://github.com/user-attachments/assets/bfa069df-9da9-45ab-9aa9-a70979cc0b43" />
+
+* Create NAT Gateway
+
+Go to VPC → NAT Gateways → Create
+
+<img width="1918" height="716" alt="image" src="https://github.com/user-attachments/assets/3a686d2e-1403-4814-b4e6-5e83a543cd9a" />
+
+Subnet: Select Web_Subnet (Spoke VPC public subnet)
+
+Elastic IP: Use the one you just allocated
+
+Name tag: Spoke-NAT-GW
+
+<img width="1890" height="862" alt="image" src="https://github.com/user-attachments/assets/fdc56e15-ae27-4103-b4a7-ba3faf1aee76" />
+
+<img width="1918" height="632" alt="image" src="https://github.com/user-attachments/assets/b33b7dec-5046-452c-be11-b01a3a6bbced" />
+
+* Update Route Table for App Server (Private Subnet in Spoke)
+
+Go to Route Tables
+
+Select the Spoke private subnet’s route table
+
+<img width="1912" height="787" alt="image" src="https://github.com/user-attachments/assets/a2bf1358-59c4-41f4-a84a-117a45168ecb" />
+
+
+Add route:
+Destination: 0.0.0.0/0
+Target: Spoke-NAT-GW
+
+<img width="1890" height="664" alt="image" src="https://github.com/user-attachments/assets/08a78fa4-4396-4c09-ab58-dbaca0396efa" />
+<img width="1856" height="552" alt="image" src="https://github.com/user-attachments/assets/27cb02e1-8f23-4314-ae9e-65f0bfda19ca" />
 
 2. Install Apache2
 
@@ -644,6 +761,8 @@ sudo apt install -y apache2
 This pulls in the web‑server plus its dependencies.
 
 <img width="1752" height="360" alt="image" src="https://github.com/user-attachments/assets/2b1a9e84-2df9-4c40-bffa-b2df20dc9f1f" />
+
+
 
 3. Start & enable Apache on boot
 

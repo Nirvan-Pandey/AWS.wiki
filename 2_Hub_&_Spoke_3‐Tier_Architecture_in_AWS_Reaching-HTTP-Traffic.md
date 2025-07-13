@@ -456,6 +456,54 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 **✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
 
+** A NAT Gateway itself cannot communicate across VPCs — it only serves the VPC it resides in**.
+
+BUT — in a Hub-and-Spoke model, that’s not what we’re doing directly.
+
+Instead, what does work (and is standard architecture) is:
+
+**💡 Traffic from the Spoke VPC routes to the Hub VPC over Transit Gateway (TGW) or VPC Peering.**
+**Then, in the Hub VPC, it hits a NAT Gateway that does have internet access (via IGW)**.
+
+So in practice:
+
+* The NAT Gateway still only lives in the Hub VPC.
+
+* The Spoke's private traffic is forwarded to the Hub through the TGW.
+
+* The Hub's Route Table routes 0.0.0.0/0 to the NAT Gateway.
+
+* The NAT Gateway sends it out to the internet.
+
+To make this work:
+
+1: Spoke Private Route Table (where App Server is): 0.0.0.0/0 → Transit Gateway (TGW)
+
+<img width="1918" height="673" alt="image" src="https://github.com/user-attachments/assets/3c99446f-2dde-4e9d-b7dd-201e78d86f90" />
+
+2: Transit Gateway routing table: Spoke VPC → Hub VPC
+
+
+3: Hub Private Route Table: 0.0.0.0/0 → NAT Gateway (which is in Hub Public Subnet)
+
+Add Return Route to Hub-Private-RT
+
+Go to Route Table: rtb-0a1f8ddcac64ea53f (Hub-Private-RT), and:
+
+➕ Add:
+Destination: 10.1.0.0/16 (or specific Spoke CIDR, if narrower)
+
+Target: Transit Gateway → tgw-03a549814a4bd0b1e
+
+This will ensure return packets from internet (via NAT) to the Spoke App Server can find their way back through the TGW.
+
+<img width="1907" height="640" alt="image" src="https://github.com/user-attachments/assets/a8b97e87-7cd9-4b6e-8c17-c2cd5682629b" />
+
+<img width="1622" height="685" alt="image" src="https://github.com/user-attachments/assets/f88f98eb-7582-4e15-b429-e39a9f94a576" />
+
+
+4: Hub VPC: Has an Internet Gateway attached ✅
+
 # 2_8: Launching Instances
 
 ## 2_8_1: Hub VPC (Public Subnet)

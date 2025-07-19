@@ -401,13 +401,14 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
  * Click Allocate Elastic IP
 
- * Allocate and note the EIP [[54.237.156.139]
+ * Allocate and note the EIP [44.214.237.227]
 
 ![image](https://github.com/user-attachments/assets/df5421a6-7774-49c8-9bee-9d626ebcf919)
 
 ![image](https://github.com/user-attachments/assets/99de967e-ad74-404e-8e57-1735124425e8)
 
-<img width="1866" height="863" alt="image" src="https://github.com/user-attachments/assets/db339284-f8b3-4d83-9ad5-5826f5689f07" />
+<img width="1908" height="925" alt="image" src="https://github.com/user-attachments/assets/ae4dfa22-d150-4a48-806d-43c5c6e4fff2" />
+
 
 ## 2_7_2: Create NAT Gateway
 
@@ -425,16 +426,15 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 ![image](https://github.com/user-attachments/assets/dedd82da-cd82-4760-8843-0be431332482)
 
-<img width="1852" height="791" alt="image" src="https://github.com/user-attachments/assets/297056e3-3f41-44be-9ee3-6eee0105b2b5" />
+<img width="1582" height="810" alt="image" src="https://github.com/user-attachments/assets/14c8c798-7155-427c-b9b7-76e511e6f6b2" />
 
-<img width="1876" height="805" alt="image" src="https://github.com/user-attachments/assets/93912375-2d90-4e2f-8042-3460f5c432e3" />
+<img width="1891" height="751" alt="image" src="https://github.com/user-attachments/assets/7022c247-f784-45d2-a188-0e1dfe8218ad" />
 
-<img width="1902" height="778" alt="image" src="https://github.com/user-attachments/assets/9e37783c-85e0-42b9-adbd-30c05493b1aa" />
-
+<img width="1892" height="785" alt="image" src="https://github.com/user-attachments/assets/5f322c91-5bec-4a63-81a3-8624a333c135" />
 
 🕐 Wait for the status to become available
 
-<img width="1887" height="650" alt="image" src="https://github.com/user-attachments/assets/b7044e6b-3011-4f7a-97a4-0c773a261b96" />
+<img width="1865" height="660" alt="image" src="https://github.com/user-attachments/assets/58417e31-578c-416d-ae87-e7d8a769b119" />
 
 ## 2_7_3: Update Hub Private Route Table
 
@@ -451,7 +451,7 @@ To enable internet access for instances in the Spoke VPC's private subnets, a NA
 
 <img width="1912" height="603" alt="image" src="https://github.com/user-attachments/assets/9dcf2b28-b4e5-420b-b9fe-25876f9f8ac1" />
 
-<img width="1877" height="742" alt="image" src="https://github.com/user-attachments/assets/968e392e-dda0-412a-89f6-2c01ca3cff6d" />
+<img width="1905" height="722" alt="image" src="https://github.com/user-attachments/assets/32a77b9a-119d-4723-9825-f3e73b404196" />
 
 
 **✅ Now the Hub VPC can route traffic from the TGW → NAT → Internet.**
@@ -538,7 +538,7 @@ This will ensure return packets from internet (via NAT) to the Spoke App Server 
 
 ![image](https://github.com/user-attachments/assets/882c6e92-4c0d-43e4-a954-1a332643be15)
 
-![image](https://github.com/user-attachments/assets/5b4e0030-7cef-4e3c-ac47-62206bb0c327)
+<img width="1853" height="456" alt="image" src="https://github.com/user-attachments/assets/48ca36ce-8eba-40bd-bdee-524d7a58f749" />
 
 
 
@@ -566,9 +566,9 @@ This will ensure return packets from internet (via NAT) to the Spoke App Server 
 
 ![image](https://github.com/user-attachments/assets/c1682bb7-8182-4766-8fb4-6d8a1bf465f7)
 
-![image](https://github.com/user-attachments/assets/2af1c08c-2228-4ca8-8779-fce840d83c73)
+<img width="1322" height="588" alt="image" src="https://github.com/user-attachments/assets/43349ab5-ecfe-499f-87cb-2f0ba41abab5" />
 
-![image](https://github.com/user-attachments/assets/5b52aee2-480d-4e6b-a93b-b04d222aa62b)
+<img width="1862" height="826" alt="image" src="https://github.com/user-attachments/assets/115c8a75-4105-4b7f-9abe-e7f76a8b65d8" />
 
 Allowing  SSH (22) from the hub VPC's security group or its CIDR block
 
@@ -631,7 +631,7 @@ Use PuTTYgen to convert your AWS_Key.pem into AWS_Key.ppk.
 
 * 2. Configure PuTTY to Use the .ppk Key
 
-Host Name: ubuntu@98.81.210.17 (ubuntu@<Public IP of Bastion Server>) 
+Host Name: ubuntu@ubuntu@54.174.198.165 (ubuntu@<Public IP of Bastion Server>) 
 
 Host name varies on your AMI (the image you have used) 
 
@@ -660,10 +660,11 @@ We were unable to login due to key not found. We will follow other way around.
 * Open PowerShell or CMD on your Windows PC (not inside the Bastion SSH session).
 
 Run this command from your Windows PC:
+
 ```
 pscp -i "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key_new.ppk" ^
      "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key.pem" ^
-     ubuntu@98.81.210.17:/home/ubuntu/AWS_Key.pem
+     ubuntu@54.174.198.165:/home/ubuntu/AWS_Key.pem
 ```
 <img width="1077" height="290" alt="image" src="https://github.com/user-attachments/assets/928f869e-ffd6-470e-8158-4aab24098b5d" />
 
@@ -680,7 +681,7 @@ chmod 600 /home/ubuntu/AWS_Key.pem
 2. SSH to the Application server:
 
 ```
-ssh -i /home/ubuntu/AWS_Key.pem ubuntu@10.1.0.97
+ssh -i /home/ubuntu/AWS_Key.pem ubuntu@10.1.0.92
 ```
 
 <img width="955" height="864" alt="image" src="https://github.com/user-attachments/assets/79f6ece0-d022-48b1-8365-cd8c58d86a6f" />

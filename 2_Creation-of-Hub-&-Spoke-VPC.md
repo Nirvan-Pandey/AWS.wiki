@@ -46,21 +46,21 @@ This is the first step in building a 3-tier hub-and-spoke architecture in AWS.
 
 Go to Internet Gateways → Create internet gateway.
 
-<img width="1893" height="662" alt="image" src="https://github.com/user-attachments/assets/e90e0ef0-5297-4a5c-aa8e-78cb44dd3495" />
+![image](https://github.com/user-attachments/assets/e90e0ef0-5297-4a5c-aa8e-78cb44dd3495)
 
 Name: Hub-IGW
 
 Click Create internet gateway.
 
-<img width="1846" height="702" alt="image" src="https://github.com/user-attachments/assets/8e7843a3-5ebe-48df-a1c5-250b5de580f4" />
+![image](https://github.com/user-attachments/assets/8e7843a3-5ebe-48df-a1c5-250b5de580f4)
 
 Select the IGW → Actions → Attach to VPC → choose Hub-VPC.
 
-<img width="1887" height="597" alt="image" src="https://github.com/user-attachments/assets/b060b1e8-034e-40d7-b5d2-60fd765d95cb" />
+![image](https://github.com/user-attachments/assets/b060b1e8-034e-40d7-b5d2-60fd765d95cb)
 
-<img width="1837" height="695" alt="image" src="https://github.com/user-attachments/assets/2c08d937-8d1f-4d99-af5c-097ff609c8bd" />
+![image](https://github.com/user-attachments/assets/2c08d937-8d1f-4d99-af5c-097ff609c8bd)
 
-<img width="1902" height="622" alt="image" src="https://github.com/user-attachments/assets/a17ff656-09d7-4e6b-bdb0-917776f5ec7b" />
+![image](https://github.com/user-attachments/assets/a17ff656-09d7-4e6b-bdb0-917776f5ec7b)
 
 
 ## 2_3_5: Create Route Table:
@@ -81,19 +81,19 @@ Fill in:
 
 Select Hub-Public-RT → Edit routes → Add route:
 
-<img width="1881" height="797" alt="image" src="https://github.com/user-attachments/assets/39c6116c-c549-406d-abb4-46c57a3a9803" />
+![image](https://github.com/user-attachments/assets/39c6116c-c549-406d-abb4-46c57a3a9803)
 
-<img width="1890" height="525" alt="image" src="https://github.com/user-attachments/assets/a3fb7658-e6b7-44c0-a8d1-373f7bcf9710" />
+![image](https://github.com/user-attachments/assets/a3fb7658-e6b7-44c0-a8d1-373f7bcf9710)
 
 Destination: 0.0.0.0/0
 
 Target: Hub-IGW
 
-<img width="1872" height="765" alt="image" src="https://github.com/user-attachments/assets/29f4025c-277a-4c5d-965f-330e822b7bdc" />
+![image](https://github.com/user-attachments/assets/29f4025c-277a-4c5d-965f-330e822b7bdc)
 
-<img width="1898" height="672" alt="image" src="https://github.com/user-attachments/assets/3ede83df-14b2-4277-9628-14f31983fc40" />
+![image](https://github.com/user-attachments/assets/3ede83df-14b2-4277-9628-14f31983fc40)
 
-<img width="1868" height="756" alt="image" src="https://github.com/user-attachments/assets/14a26bac-ef17-44dc-b577-632096314ef0" />
+![image](https://github.com/user-attachments/assets/14a26bac-ef17-44dc-b577-632096314ef0)
 
 ## 2_3_7: Associate Route Table with Public Subnet
 

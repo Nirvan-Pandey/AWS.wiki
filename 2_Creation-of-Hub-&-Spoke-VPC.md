@@ -194,6 +194,11 @@ We need a custom route table for Spoke VPC traffic:
 
 **✅ At this point, our Spoke VPC is created with private subnets ready for internal traffic only.**
 
+<img width="1896" height="765" alt="image" src="https://github.com/user-attachments/assets/ada9b355-2419-4bda-a7ff-12eeb08c6c4a" />
+
+![image](https://github.com/user-attachments/assets/6b7c06ce-d870-444b-bff9-56879d5edbec)
+
+
 
 
 

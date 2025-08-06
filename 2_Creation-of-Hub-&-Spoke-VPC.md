@@ -101,11 +101,11 @@ Target: Hub-IGW
  * Edit and select Public Subnet (10.0.0.0/25)
  * Save
 
-<img width="1883" height="743" alt="image" src="https://github.com/user-attachments/assets/80a3901a-e0ec-4dc8-b121-37273af1fc9b" />
+![image](https://github.com/user-attachments/assets/80a3901a-e0ec-4dc8-b121-37273af1fc9)
 
-<img width="1903" height="656" alt="image" src="https://github.com/user-attachments/assets/e3b31d95-e617-409b-8cc9-0ba0f881d33d" />
+![image](https://github.com/user-attachments/assets/e3b31d95-e617-409b-8cc9-0ba0f881d33d)
 
-<img width="1896" height="765" alt="image" src="https://github.com/user-attachments/assets/88a3a4ba-5e41-4046-b256-c987133b555e" />
+![image](https://github.com/user-attachments/assets/88a3a4ba-5e41-4046-b256-c987133b555e)
 
 # 2_4: Spoke VPC
 
@@ -194,9 +194,6 @@ We need a custom route table for Spoke VPC traffic:
 
 **✅ At this point, our Spoke VPC is created with private subnets ready for internal traffic only.**
 
-<img width="1896" height="765" alt="image" src="https://github.com/user-attachments/assets/ada9b355-2419-4bda-a7ff-12eeb08c6c4a" />
-
-![image](https://github.com/user-attachments/assets/6b7c06ce-d870-444b-bff9-56879d5edbec)
 
 
 

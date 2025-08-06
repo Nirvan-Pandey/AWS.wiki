@@ -10,6 +10,8 @@ This is the first step in building a 3-tier hub-and-spoke architecture in AWS.
 
 # 2_2: Architecture
 
+![image](https://github.com/user-attachments/assets/cbc8c000-3632-42cf-9f57-7df15b55d41e)
+
 
 
 # 2_3: Hub VPC Creation

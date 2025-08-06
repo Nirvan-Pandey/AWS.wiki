@@ -101,7 +101,7 @@ Target: Hub-IGW
  * Edit and select Public Subnet (10.0.0.0/25)
  * Save
 
-![image](https://github.com/user-attachments/assets/80a3901a-e0ec-4dc8-b121-37273af1fc9)
+![image](https://github.com/user-attachments/assets/abfd597f-8326-4b64-b9e8-1d1d3c56ca7f)
 
 ![image](https://github.com/user-attachments/assets/e3b31d95-e617-409b-8cc9-0ba0f881d33d)
 

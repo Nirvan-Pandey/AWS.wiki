@@ -4,7 +4,7 @@ This lab guides you through deploying a single NAT Gateway in your Hub VPC and c
 
 # 4_2: 📌 Why NAT Gateway Lives in a Public Subnet (AWS vs OCI)
 
-![image](https://github.com/user-attachments/assets/6436c600-0101-455a-93a7-ee8b6ac38de8)
+![image](https://github.com/user-attachments/assets/c4d9f6eb-cb16-4363-b042-71ce2bb92eb9)
 
 AWS NAT Gateway is a subnet-scoped resource that must be placed in a subnet with a route to an Internet Gateway (IGW).
 

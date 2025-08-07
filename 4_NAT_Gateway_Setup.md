@@ -228,6 +228,10 @@ Spoke VPC → TGW → Hub NAT Gateway → IGW → Internet
 
 ![image](https://github.com/user-attachments/assets/4dec64f1-2135-4d25-a93f-209f50a80067)
 
+Results:
+
+![image](https://github.com/user-attachments/assets/e9394c46-1c51-41ad-83ec-ed0cd9e6fe89)
+
 ![image](https://github.com/user-attachments/assets/aa290738-27d6-44f0-aa7e-5161980f326c)
 
 ![image](https://github.com/user-attachments/assets/83e0e85a-0d50-4c55-a2ff-75957056b005)

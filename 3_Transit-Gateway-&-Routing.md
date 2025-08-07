@@ -142,7 +142,7 @@ In VPC → Route Tables, locate Spoke-RT (the private route table for the Spoke 
 
 Edit routes → Add route:
 
-Destination: 10.0.0.0/16
+Destination: 10.0.0.0/24 (Hub VPC CIDR)
 
 Target: tgw-<your-TGW-ID>
 
@@ -199,6 +199,13 @@ Click Create and analyze and ensure the path status is Reachable.
 
 ![image](https://github.com/user-attachments/assets/bc07a519-0664-4932-b480-268ae36c4f0a)
 
+Results:
+
+![image](https://github.com/user-attachments/assets/7209c7c5-d11a-4240-ab8b-ff8f4d885b02)
+
+![image](https://github.com/user-attachments/assets/990c19ca-6daf-4a8f-b866-12a7a3798b6e)
+
+![image](https://github.com/user-attachments/assets/0f716bf4-4fd5-4039-a945-16e26286c22b)
 
 
 # 3_7: Next Steps

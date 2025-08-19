@@ -26,10 +26,15 @@ App tier → DB tier
 Go to VPC → Security Groups → Create security group.
 
 Name: SG-ALB
+
 VPC: Spoke VPC
+
 Inbound Rule:
+
 Type: HTTP (80)
+
 Source: 0.0.0.0/0
+
 Outbound Rule: Leave default (all traffic allowed).
 
 ![image](https://github.com/user-attachments/assets/05a92e6e-e7de-4639-992f-3d6862ea0f1e)
@@ -39,13 +44,21 @@ Outbound Rule: Leave default (all traffic allowed).
 ## Step 2 — Create SG for Web Tier
 
 Name: SG-Web
+
 VPC: Spoke-VPC
+
 Inbound Rules:
+
 Type: HTTP
+
 Protocol: TCP
+
 Port Range: 80
+
 Source: SG-ALB (select by SG ID from Hub VPC)
+
 Outbound: Keep default All traffic.
+
 Create Security Group.
 
 ![image](https://github.com/user-attachments/assets/72207133-a5b2-4f1e-a83c-8b9093efc871)
@@ -54,13 +67,21 @@ Create Security Group.
 ## Step 3 — Create SG for Application Tier
 
 Name: SG-App
+
 VPC: Spoke-VPC
+
 Inbound Rules:
+
 Type: Custom TCP
+
 Protocol: TCP
+
 Port Range: 8080
+
 Source: SG-Web
+
 Outbound: Keep default.
+
 Create.
 
 ![image](https://github.com/user-attachments/assets/f566c656-0d5c-43a8-b6fc-8de7752a78e9)
@@ -69,13 +90,21 @@ Create.
 ## Step 4 — Create SG for Database Tier
 
 Name: SG-DB
+
 VPC: Spoke-VPC
+
 Inbound Rules:
+
 Type: MySQL/Aurora (or your DB type)
+
 Protocol: TCP
+
 Port Range: 3306
+
 Source: SG-App
+
 Outbound: Keep default.
+
 Create.
 
 ![image](https://github.com/user-attachments/assets/4f72d208-23c9-4b69-9941-c9cfa63c49ed)
@@ -96,7 +125,9 @@ Create.
 Key Notes
 
 ✔ Inbound = restricted, tier-by-tier.
+
 ✔ Outbound = default (all allowed).
+
 ✔ This ensures minimum privilege for inbound, while keeping outbound simple for updates, NAT access, and internal communication.
 
 # 5_5: Step-by-Step for Hub VPC
@@ -104,9 +135,11 @@ Key Notes
 ## SG-Bastion (Hub VPC)
 
 **Inbound Rules**
+
 SSH (22) → Source: Your workstation public IP (x.x.x.x/32).Keeping 0.0.0.0 for lab test. 
 
 **Outbound Rules**
+
 All traffic (default).
 
 This allows you to log in securely from your laptop into the Bastion instance.

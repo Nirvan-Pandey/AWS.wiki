@@ -140,7 +140,7 @@ Success codes: 200
 
 Interval: 30s (default)
 
-7_7: Step 4 — Security Groups and SG Rules Validation
+# 7_7: Step 4 — Security Groups and SG Rules Validation
 
 ALB SG (Hub VPC): Inbound HTTP from 0.0.0.0/0 → Outbound HTTP to Web EC2s in Spoke VPC
 

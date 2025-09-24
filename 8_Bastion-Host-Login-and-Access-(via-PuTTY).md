@@ -159,7 +159,7 @@ After fixing permissions, try again:
 scp -o StrictHostKeyChecking=no -i "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key_New.pem" "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key_New.pem" ec2-user@44.223.63.34:/home/ec2-user/
 ```
 
-![image](image" src="https://github.com/user-attachments/assets/e8cb67b8-12bf-47ec-88ec-57d9107d398f)
+![image](https://github.com/user-attachments/assets/e8cb67b8-12bf-47ec-88ec-57d9107d398f)
 
 ```
 ssh -i "D:\Sha Infotech\Oracle Cloud Infrastructure(OCI)\AWS\AWS_Key_Pairs\AWS_Key_New.pem" ec2-user@44.223.63.34
@@ -182,7 +182,7 @@ SSH into Bastion, From Bastion, check if key is present(ls -l) and Fix key permi
 
 ![image](https://github.com/user-attachments/assets/d1be1b86-93bd-42c8-8646-e53e70d40768)
 
-Bastion Login is Successful. 
+**Bastion Login is Successful.** 
 
 ## 8_8_2: Web Server Login
 
@@ -192,7 +192,7 @@ ssh -i AWS_Key_New.pem ec2-user@10.1.0.59
 
 ![image](https://github.com/user-attachments/assets/fc390625-81a0-42e3-9c44-64c386c9c063)
 
-Web Server Login is Successful
+**Web Server Login is Successful**
 
 ## 8_8_2: Application Server Login
 
@@ -201,7 +201,7 @@ ssh -i AWS_Key_New.pem ec2-user@10.1.0.110
 ```
 ![image](https://github.com/user-attachments/assets/2550fd68-6338-4759-a89f-7889ffcabc5c)
 
-Application Server Login is Successful.
+**Application Server Login is Successful.**
 
 # 8_9: Conclusion
 
